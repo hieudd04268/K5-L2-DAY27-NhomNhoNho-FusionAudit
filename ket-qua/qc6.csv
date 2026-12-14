@@ -1,0 +1,21 @@
+seq,cam,calib_step_frame,sync_signature,flags_confirmed,flags_false,main_root_cause,verdict,condition
+sequence_01,cam01,,khong,0,0,,Release,
+sequence_01,cam03,8,khong,1,0,SNS,Rework,"Rework cam03 frame 8–19 (frame 0–7 dùng được): hiệu chỉnh lại ngoại tham số cam03 (xoay ~1,10°, ~19 px); mở lại khi chạy lại calib_step trên frame 8–19 không còn cờ (trung vị ≤ 0,5° ≈ 9 px) và xe đỗ track 1 lệch ≤ 2,7 px như frame 0–7"
+sequence_01,cam05,,khong,0,0,,Release,
+sequence_01,cuboid_3d,,khong,1,0,LBL,Rework,"Rework track 3 frame 10–19: đưa chiều dài về 4,35 m như frame 0–9 (đang 5,44 m, +25%); mở lại khi size_drift track 3 không còn cờ"
+sequence_02,cam01,,khong,0,0,,Release,
+sequence_02,cam03,,khong,0,0,,Release,
+sequence_02,cam05,,khong,0,0,,Release,
+sequence_02,cuboid_3d,,khong,0,0,,Release,
+sequence_03,cam01,,khong,0,0,,Release,
+sequence_03,cam03,,khong,0,0,,Release,
+sequence_03,cam05,,co,1,0,SNS,Rework,"Rework cam05 frame 0–9 (frame 10–19 dùng được): bên cảm biến/xử lý dữ liệu đồng bộ lại timestamp cam05 với LiDAR cho frame 0–9; mở lại khi moving_only không còn cờ (hiệu xe chạy − xe đỗ ≤ 6 px, hiện +6,3 đến +13,8 px) và xe đỗ vẫn ≤ 3,5 px"
+sequence_03,cuboid_3d,,khong,3,2,LBL,Rework,"Rework track 2 frame 6–9: quay yaw lại 180° cho cùng hướng frame 0–5; Rework track 4 và 6 frame 12–19: tráo lại ID (track 4 ở xe 23,7 m, track 6 ở xe 31,9 m); mở lại khi yaw_flip và implied_speed (84 m/s) không còn cờ"
+sequence_04,cam01,,khong,0,0,,Release,
+sequence_04,cam03,,khong,0,0,,Release,
+sequence_04,cam05,,khong,0,0,,Release,
+sequence_04,cuboid_3d,,khong,2,0,LBL,Rework,"Rework track 5 frame 0–19: vẽ lại chiều dài theo đám điểm (~4,7 m, đang 9,50 m); xóa track 90 frame 4–11 (box ma, 0 điểm LiDAR); mở lại khi size_plausible và no_support không còn cờ"
+sequence_05,cam01,12,khong,1,0,SNS,Rework,"Rework cam01 frame 12–19 (frame 0–11 dùng được): hiệu chỉnh lại ngoại tham số cam01 (0,75° ≈ 13 px); mở lại khi calib_step frame 12–19 không còn cờ (≤ 0,5° ≈ 9 px) và xe đỗ track 2, xe chạy track 9 trên cam01 khớp như cam03/cam05"
+sequence_05,cam03,,khong,0,0,,Release,
+sequence_05,cam05,,khong,0,0,,Release,
+sequence_05,cuboid_3d,,khong,2,2,LBL,Rework,"Rework track 3 và 8 frame 15–19: tráo lại ID (track 3 về xe đỗ hàng phải, track 8 về xe làn giữa; bước nhảy 95 m/s và 91 m/s ở frame 14→15); mở lại khi implied_speed không còn cờ"
