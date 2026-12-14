@@ -7,11 +7,12 @@ calib_deg: 0.5          # Tiêu chí lô cố định, giữ nguyên theo guidel
 calib_min_frames: 3     # lý do: 40/41 track dài 20 frame, chọn 3 frame liên tiếp để loại dao động 1-2 frame.
 moving_px: 6.0          # lý do: 38/40 trung vị có dữ liệu không quá 4.8 px, tạm giữ 6 px và kiểm lại chênh lệch xe chạy với xe đỗ theo camera và frame.
 moving_speed_ms: 1.0    # lý do: 25 track có tốc độ 0-0.75 m/s, 16 track còn lại từ 6.77 m/s.
-size_cv: 0.05           # lý do: 40/41 track có CV không quá 0.021, riêng S01 T3 đạt 0.1111. Quy tắc kiểm độ lệch trên 10%.
+size_cv: 0.01  # lý do: 38/41 track có CV hiển thị bằng 0. Hạ ngưỡng từ 0.05 xuống 0.01 giúp phát hiện thêm S03 T4 và T6 tại frame 12-19, S02 vẫn giữ 0 flags.
 yaw_jump_deg: 120       # lý do: 40/41 track có bước nhảy 0 độ, riêng S03 T2 đạt 180 độ, chọn 120 độ để bắt lật hướng.
-v_max_car_ms: 50        # lý do: tốc độ trung vị cao nhất 13.36 m/s, giữ mức mẫu 50 m/s để chỉ báo bước nhảy lớn giữa hai frame.
+v_max_car_ms: 30  # lý do: tốc độ trung vị cao nhất 13.36 m/s. Chọn 30 m/s để tăng độ nhạy với ID swap, vẫn giữ biên an toàn 2.2 lần và không phát sinh thêm cờ tốc độ trên 4 sequence.
 no_support_frames: 3    # lý do: track ngắn nhất dài 8 frame, chọn 3 frame liên tiếp để bỏ thiếu điểm thoáng qua mà vẫn kiểm được track ngắn.
 min_points: 10
 match_gate_px: 120
 car_size_range: {l: [3.0, 6.0], w: [1.4, 2.3], h: [1.2, 2.2]}
 rules_on: [calib_step, moving_only, size_plausible, size_drift, implied_speed, no_support]
+
