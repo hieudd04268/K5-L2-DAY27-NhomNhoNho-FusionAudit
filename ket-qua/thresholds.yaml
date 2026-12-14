@@ -1,0 +1,17 @@
+﻿# Day 27 - Camera-LiDAR Fusion Audit
+# Team: NhomNhoNho
+# P1: Doan Thi Phuong Thao - 2A202603255
+# Phan tich 41 tracks tu sequence_01 den sequence_04
+
+calib_deg: 0.5          # Tiêu chí lô cố định, giữ nguyên theo guideline.
+calib_min_frames: 3     # lý do: 40/41 track dài 20 frame, chọn 3 frame liên tiếp để loại dao động 1-2 frame.
+moving_px: 6.0          # lý do: 38/40 trung vị có dữ liệu không quá 4.8 px, tạm giữ 6 px và kiểm lại chênh lệch xe chạy với xe đỗ theo camera và frame.
+moving_speed_ms: 1.0    # lý do: 25 track có tốc độ 0-0.75 m/s, 16 track còn lại từ 6.77 m/s.
+size_cv: 0.05           # lý do: 40/41 track có CV không quá 0.021, riêng S01 T3 đạt 0.1111. Quy tắc kiểm độ lệch trên 10%.
+yaw_jump_deg: 120       # lý do: 40/41 track có bước nhảy 0 độ, riêng S03 T2 đạt 180 độ, chọn 120 độ để bắt lật hướng.
+v_max_car_ms: 50        # lý do: tốc độ trung vị cao nhất 13.36 m/s, giữ mức mẫu 50 m/s để chỉ báo bước nhảy lớn giữa hai frame.
+no_support_frames: 3    # lý do: track ngắn nhất dài 8 frame, chọn 3 frame liên tiếp để bỏ thiếu điểm thoáng qua mà vẫn kiểm được track ngắn.
+min_points: 10
+match_gate_px: 120
+car_size_range: {l: [3.0, 6.0], w: [1.4, 2.3], h: [1.2, 2.2]}
+rules_on: [calib_step, moving_only, size_plausible, size_drift, implied_speed, no_support]
