@@ -1,1 +1,4 @@
 seq,frame,track_id,cam,reviewer,reason,finding
+sequence_01,12,1,cam03,P2,Cờ calib_step trên cam03 từ frame 8 đến 19 báo lệch 1.10 độ (khoảng 19 px); xem xe đỗ,Box xe đỗ track 1 lệch sang phải so với thân xe; số đo từ script trên cam03 frame 12: trung vị xe đỗ 17.4 px (frame 0-7 chỉ 1.2-2.7 px) -> xe đỗ cũng lệch nên không phải lỗi đồng bộ
+sequence_01,12,7,cam03,P2,Cờ calib_step trên cam03 từ frame 8 đến 19; xem xe chạy cùng ảnh để so với xe đỗ,Box xe chạy track 7 lệch cùng hướng và cùng cỡ với xe đỗ; số đo từ script: track 7 lệch 21.5 px - trung vị xe chạy 20.3 px so với xe đỗ 17.4 px (chênh 2.9 px < 6 px); cam01 cùng frame chỉ lệch 2.0-2.2 px -> lỗi calibration cam03 từ frame 8 (SNS)
+sequence_01,15,3,cam01,P2,Cờ size_drift track 3 từ frame 10 đến 19 báo kích thước trôi 25% so với 3 frame đầu,[CẦN ĐIỀN: box track 3 có to hơn thân xe không - dài/rộng/cao chỗ nào]; số đo từ script: track 3 trên cam01 lệch 4.2 px (dx +4) ở frame 15 trong khi frame 0-9 chỉ 0.8-4.6 px
