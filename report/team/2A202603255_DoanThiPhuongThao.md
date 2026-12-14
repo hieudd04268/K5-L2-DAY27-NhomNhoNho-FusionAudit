@@ -19,7 +19,7 @@ Em chạy thống kê sức khỏe cho 41 track trong `sequence_01` đến `sequ
 
 Số cờ theo thứ tự sequence 01–04 tăng từ **2 / 0 / 4 / 2** lên **2 / 0 / 6 / 2**. Ban đầu em giữ `size_cv` ở 0,05. Sau khi thấy hai track của sequence 03 chỉ được gắn cờ `size_drift` ở cấu hình mới và sequence 02 vẫn có 0 cờ, em chọn 0,01 để nhóm đưa hai trường hợp đó vào danh sách xác minh.
 
-**Kiểm tra trực tiếp trên CVAT.** Em xem xe đỗ track 2 và xe chạy track 7 trên `sequence_02`, `cam01`, frame 10. Các hình chiếu chồng lấn nên em chưa đánh giá chắc độ khớp bằng mắt. Hai lượt đã được ghi vào nhật ký. Sequence 02 có 0 cờ ở cả hai cấu hình, nên đây là hai lượt đối chứng. Mục xác minh một cờ cụ thể sẽ được bổ sung sau khi em xem lại cờ `calib_step` của sequence 01 trên `cam03`, frame 12.
+**Kiểm tra trực tiếp trên CVAT.** Em xem xe đỗ track 2 và xe chạy track 7 trên `sequence_02`, `cam01`, frame 10. Các hình chiếu chồng lấn nên em chưa đánh giá chắc độ khớp bằng mắt. Hai lượt đã được ghi vào nhật ký. Sequence 02 có 0 cờ ở cả hai cấu hình, nên đây là hai lượt đối chứng.
 
 **Dấu hiệu phân biệt calibration và đồng bộ.** Em so xe đỗ với xe chạy trên cùng camera và cùng khoảng frame. Nếu cả hai nhóm lệch cùng hướng và mức tương tự, em ưu tiên kiểm tra calibration. Nếu xe đỗ vẫn khớp, xe chạy lệch dọc theo hướng chuyển động và xe nhanh lệch nhiều hơn, em ưu tiên kiểm tra đồng bộ thời gian.
 
